@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nike Style Shop</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #ffffff;
+    }
+
+    /* Header */
+    .header {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 20px;
+        border-bottom: 1px solid #e5e5e5;
+        background: #fff;
+    }
+
+    .logo img {
+        width: 60px;
+    }
+
+    .nav {
+        display: flex;
+        gap: 20px;
+    }
+
+    .nav a {
+        text-decoration: none;
+        color: #000;
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+    .nav a:hover {
+        opacity: 0.6;
+    }
+
+    /* Layout */
+    .layout {
+        display: flex;
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    /* Filters */
+    .filters {
+        width: 200px;
+        padding-right: 20px;
+        border-right: 1px solid #e5e5e5;
+    }
+
+    .filters h3 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .filters ul {
+        list-style: none;
+    }
+
+    .filters ul li {
+        margin: 10px 0;
+        font-size: 14px;
+        cursor: pointer;
+        padding: 5px 0;
+    }
+
+    .filters ul li:hover {
+        color: #555;
+    }
+
+    /* Products */
+    .products {
+        flex: 1;
+        padding-left: 30px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .product-card {
+        transition: transform 0.3s;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .product-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .product-card h4 {
+        margin-top: 10px;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .product-card p {
+        color: #444;
+        margin-top: 5px;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+    }
+
+    /* =========== АДАПТАЦИЯ =========== */
+
+    /* Планшеттер */
+    @media (max-width: 900px) {
+        .layout {
+            flex-direction: column;
+            padding: 15px;
+        }
+        
+        .filters {
+            width: 100%;
+            border-right: none;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 0 0 20px 0;
+            margin-bottom: 20px;
+        }
+        
+        .products {
+            padding-left: 0;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .header {
+            padding: 12px 15px;
+        }
+        
+        .logo img {
+            width: 50px;
+        }
+        
+        .nav {
+            gap: 15px;
+        }
+        
+        .nav a {
+            font-size: 13px;
+        }
+    }
+
+    /* Телефондар */
+    @media (max-width: 600px) {
+        .products {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .header {
+            flex-direction: column;
+            gap: 10px;
+            padding: 10px;
+        }
+        
+        .logo img {
+            width: 45px;
+        }
+        
+        .nav {
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .nav a {
+            font-size: 12px;
+        }
+        
+        .filters h3 {
+            font-size: 16px;
+        }
+        
+        .filters ul li {
+            font-size: 13px;
+        }
+        
+        .product-card img {
+            height: 180px;
+        }
+        
+        .product-card h4 {
+            font-size: 14px;
+        }
+        
+        .product-card p {
+            font-size: 15px;
+        }
+    }
+
+    /* Кішкентай телефондар */
+    @media (max-width: 400px) {
+        .layout {
+            padding: 10px;
+        }
+        
+        .product-card img {
+            height: 160px;
+        }
+        
+        .product-card h4 {
+            font-size: 13px;
+        }
+        
+        .product-card p {
+            font-size: 14px;
+        }
+        
+        .nav {
+            gap: 10px;
+        }
+        
+        .nav a {
+            font-size: 11px;
+        }
+    }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike логотипі">
+        </div>
+
+        <nav class="nav">
+            <a href="#">Ерлер</a>
+            <a href="#">Әйелдер</a>
+            <a href="#">Балалар</a>
+            <a href="#">Jordan</a>
+            <a href="#">Спорт</a>
+        </nav>
+    </header>
+
+     
+        <main class="products">
+            <!-- Өнім 1 -->
+            <div class="product-card">
+               <a href="nikeaiforce.html"><img src="https://static.nike.com/a/images/t_default/57558712-5ebe-4abb-9984-879f9e896b4c/W+AIR+FORCE+1+%2707+FLYEASE.png" alt="Air Force 1 '07"></a> 
+                <h4>Air Force 1 '07</h4>
+                <p>$115</p>
+            </div>
+
+            <!-- Өнім 2 -->
+            <div class="product-card">
+                <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/kryquaz9k3wwxm6zx0xj/NIKE+ZOOM+VOMERO+5+SE+SP.png" alt="Nike Zoom Vomero 5">
+                <h4>Nike Zoom Vomero 5</h4>
+                <p>$170</p>
+            </div>
+
+            <!-- Өнім 3 -->
+            <div class="product-card">
+                <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/fbf9ec6c-9710-4da5-8d2f-5368405d4074/NIKE+AIR+MAX+90+PRM.png" alt="Nike Dri-Fit Running Top">
+                <h4>Nike Dri-Fit Running Top</h4>
+                <p>$46.97</p>
+            </div>
+
+            <!-- Өнім 4 -->
+            <div class="product-card">
+                <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/364ec2a7-b579-4871-bc53-6bf8faa11f1b/W+NIKE+AIR+MAX+MOTO+2K.png" alt="Nike Air Max Moto 2K">
+                <h4>Nike Air Max Moto 2K</h4>
+                <p>$125</p>
+            </div>
+
+            <!-- Өнім 5 -->
+            <div class="product-card">
+                <a href="erniaz3.html">
+                    <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/e3c1f258-b087-4e02-9ab3-90f55f263a41/W+NIKE+AIR+MAX+95+BIG+BUBBLE.png" alt="Nike Air Max 95 Big Bubble">
+                </a>
+                <h4>Nike Air Max 95 Big Bubble</h4>
+                <p>$190</p>
+            </div>
+
+            <!-- Өнім 6 -->
+            <div class="product-card">
+                <a href="erniaz3.html">
+                    <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/ytro9wpdhmrfkqa3vdlw/AIR+MAX+UPTEMPO+%2795.png" alt="Nike Air Max Uptempo '95">
+                </a>
+                <h4>Nike Air Max Uptempo '95</h4>
+                <p>$97</p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

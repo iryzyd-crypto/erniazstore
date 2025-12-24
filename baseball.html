@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nike Style Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        :root {
+            --primary-color: #000000;
+            --secondary-color: #757575;
+            --border-color: #e5e5e5;
+            --hover-color: #f5f5f5;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        body {
+            background: #ffffff;
+            color: var(--primary-color);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 40px;
+            border-bottom: 1px solid var(--border-color);
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo img {
+            width: 70px;
+            height: auto;
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 30px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-icons a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 18px;
+            position: relative;
+        }
+
+        .nav-icons .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 40px;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .category-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--border-color);
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        /* Product Card */
+        .product-card {
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            background: white;
+            box-shadow: var(--shadow);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.03);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            min-height: 40px;
+        }
+
+        .product-price {
+            color: var(--primary-color);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #333;
+        }
+
+        .sale-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: red;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 60px;
+            padding: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        /* =========== АДАПТАЦИЯ =========== */
+
+        /* Планшеты (1024px и меньше) */
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 25px;
+            }
+
+            .main-container {
+                padding: 25px 30px;
+            }
+
+            .header {
+                padding: 15px 30px;
+            }
+
+            .product-image {
+                height: 250px;
+            }
+        }
+
+        /* Планшеты (768px и меньше) */
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .header {
+                padding: 12px 20px;
+                flex-wrap: wrap;
+            }
+
+            .search-container {
+                order: 3;
+                margin: 15px 0 0 0;
+                max-width: 100%;
+            }
+
+            .logo img {
+                width: 60px;
+            }
+
+            .main-container {
+                padding: 20px;
+            }
+
+            .product-image {
+                height: 220px;
+            }
+
+            .product-title {
+                font-size: 15px;
+            }
+
+            .product-price {
+                font-size: 16px;
+            }
+        }
+
+        /* Мобильные (480px и меньше) */
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .header {
+                padding: 10px 15px;
+            }
+
+            .logo img {
+                width: 50px;
+            }
+
+            .categories {
+                gap: 10px;
+                overflow-x: auto;
+                padding-bottom: 15px;
+                flex-wrap: nowrap;
+            }
+
+            .category-btn {
+                white-space: nowrap;
+                padding: 6px 15px;
+                font-size: 13px;
+            }
+
+            .main-container {
+                padding: 15px;
+            }
+
+            .product-image {
+                height: 250px;
+            }
+
+            .footer {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Очень маленькие (360px и меньше) */
+        @media (max-width: 360px) {
+            .product-image {
+                height: 220px;
+            }
+            
+            .product-info {
+                padding: 15px;
+            }
+            
+            .product-title {
+                font-size: 14px;
+            }
+            
+            .product-price {
+                font-size: 15px;
+            }
+            
+            .add-to-cart {
+                padding: 8px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike Logo" loading="lazy">
+        </div>
+        
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="Поиск товаров...">
+        </div>
+        
+        <div class="nav-icons">
+            <a href="#"><i class="fas fa-user"></i></a>
+            <a href="#" class="cart-icon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count">3</span>
+            </a>
+        </div>
+    </header>
+
+ 
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Товар 1 -->
+            <div class="product-card">
+                <div class="sale-badge">-20%</div>
+                <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/07f97ee3-8b8b-434b-bbf5-8adf3f53820d/JORDAN+LUKA+.77.png" 
+                     alt="Jordan Luka 77" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">Jordan Luka 77 "Back to school"</h3>
+                    <p class="product-price">$177</p>
+                    <button class="add-to-cart" onclick="addToCart('Jordan Luka 77', 177)">
+                        <i class="fas fa-shopping-cart"></i> В корзину
+                    </button>
+                </div>
+            </div>
+
+            <!-- Товар 2 -->
+            <div class="product-card">
+                <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/cf5c4005-a252-43fa-993d-e1b9ef689a42/SABRINA+2+TB.png" 
+                     alt="Sabrina 2" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">Nike Sabrina 2</h3>
+                    <p class="product-price">$190</p>
+                    <button class="add-to-cart" onclick="addToCart('Nike Sabrina 2', 190)">
+                        <i class="fas fa-shopping-cart"></i> В корзину
+                    </button>
+                </div>
+            </div>
+
+            <!-- Товар 3 -->
+            <div class="product-card">
+                <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/4a19fa89-b47c-4b75-ab47-1b3462fdeb0a/LEBRON+WITNESS+VIII.png" 
+                     alt="Lebron Witness" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">Lebron Witness VIII</h3>
+                    <p class="product-price">$250</p>
+                    <button class="add-to-cart" onclick="addToCart('Lebron Witness VIII', 250)">
+                        <i class="fas fa-shopping-cart"></i> В корзину
+                    </button>
+                </div>
+            </div>
+
+            <!-- Товар 4 -->
+            <div class="product-card">
+                <div class="sale-badge">Новинка</div>
+                <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/ad4f9c72-6b83-461a-9a01-806bb0bfce95/AIR+JORDAN+1+MID.png" 
+                     alt="Air Jordan 1" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">Air Jordan 1 Mid</h3>
+                    <p class="product-price">$150</p>
+                    <button class="add-to-cart" onclick="addToCart('Air Jordan 1 Mid', 150)">
+                        <i class="fas fa-shopping-cart"></i> В корзину
+                    </button>
+                </div>
+            </div>
+
+            <!-- Товар 5 -->
+            <div class="product-card">
+                <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/cf5c4005-a252-43fa-993d-e1b9ef689a42/SABRINA+2+TB.png" 
+                     alt="Air Jordan 4" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">Air Jordan 4 Retro</h3>
+                    <p class="product-price">$220</p>
+                    <button class="add-to-cart" onclick="addToCart('Air Jordan 4 Retro', 220)">
+                        <i class="fas fa-shopping-cart"></i> В корзину
+                    </button>
+                </div>
+            </div>
+
+           <!-- Товар 6 -->
+<div class="product-card">
+    <div class="sale-badge">Хит продаж</div>
+    <a href="jordan11.html">
+        <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/2247ec94-f357-463b-abbe-99d1fdbb54f9/AIR+JORDAN+11+RETRO.png" 
+             alt="Air Jordan 11" class="product-image" loading="lazy">
+    </a>
+    <div class="product-info">
+        <h3 class="product-title">Air Jordan 11 Retro</h3>
+        <p class="product-price">$280</p>
+        <button class="add-to-cart" onclick="addToCart('Air Jordan 11 Retro', 280)">
+            <i class="fas fa-shopping-cart"></i> В корзину
+        </button>
+    </div>
+</div>
+
+
+            <!-- Товар 7 -->
+            <div class="product-card">
+                <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/15dbaa97-5585-4744-9a2b-17fe5efeac22/M+J+SPRT+CLSSC+JACKET.png" 
+                     alt="Jordan Jacket" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">Jordan Sport Classic Jacket</h3>
+                    <p class="product-price">$120</p>
+                    <button class="add-to-cart" onclick="addToCart('Jordan Jacket', 120)">
+                        <i class="fas fa-shopping-cart"></i> В корзину
+                    </button>
+                </div>
+            </div>
+
+            <!-- Товар 8 -->
+            <div class="product-card">
+                <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/451ce65d-92e3-4359-b026-b35eb7d9d53e/M+J+BRK+OVS+OH+PANT.png" 
+                     alt="Jordan Pants" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">Jordan Brooklyn Fleece Pants</h3>
+                    <p class="product-price">$90</p>
+                    <button class="add-to-cart" onclick="addToCart('Jordan Pants', 90)">
+                        <i class="fas fa-shopping-cart"></i> В корзину
+                    </button>
+                </div>
+            </div>
+
+            <!-- Товар 9 -->
+            <div class="product-card">
+                <div class="sale-badge">-15%</div>
+                <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/58927c03-0fe6-432d-9e67-63e23c48a7b5/M+J+ESS+SUMMER+JERSEY.png" 
+                     alt="Jordan Jersey" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">Jordan Essentials Jersey</h3>
+                    <p class="product-price">$75</p>
+                    <button class="add-to-cart" onclick="addToCart('Jordan Jersey', 75)">
+                        <i class="fas fa-shopping-cart"></i> В корзину
+                    </button>
+                </div>
+            </div>
+
+            <!-- Товар 10 -->
+            <div class="product-card">
+                <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/34c4b85a-ae5b-42b4-9201-57623bfeb685/W+AIR+ZOOM+PEGASUS+41.png" 
+                     alt="Nike Pegasus" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">Nike Air Zoom Pegasus 41</h3>
+                    <p class="product-price">$130</p>
+                    <button class="add-to-cart" onclick="addToCart('Nike Pegasus 41', 130)">
+                        <i class="fas fa-shopping-cart"></i> В корзину
+                    </button>
+                </div>
+            </div>
+
+            <!-- Товар 11 -->
+            <div class="product-card">
+                <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/d518261d-3bf6-4daa-80e3-ba964ba26d35/M+NK+TF+RPL+WINTRZD+STRIDE+HZ.png" 
+                     alt="Nike Invincible" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">Nike Invincible 3</h3>
+                    <p class="product-price">$180</p>
+                    <button class="add-to-cart" onclick="addToCart('Nike Invincible 3', 180)">
+                        <i class="fas fa-shopping-cart"></i> В корзину
+                    </button>
+                </div>
+            </div>
+
+            <!-- Товар 12 -->
+            <div class="product-card">
+                <div class="sale-badge">Распродажа</div>
+                <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/18aaef35-370f-4cbc-8a51-856f2f0b89e0/NIKE+STRUCTURE+26.png" 
+                     alt="Nike Structure" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <h3 class="product-title">Nike Structure 26</h3>
+                    <p class="product-price">$140</p>
+                    <button class="add-to-cart" onclick="addToCart('Nike Structure 26', 140)">
+                        <i class="fas fa-shopping-cart"></i> В корзину
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="copyright">
+                &copy; 2023 Nike Style Shop. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Категории фильтрация
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const productCards = document.querySelectorAll('.product-card');
+        
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Убираем active у всех кнопок
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                // Добавляем active текущей кнопке
+                this.classList.add('active');
+                
+                const category = this.textContent;
+                
+                // Фильтрация товаров
+                productCards.forEach(card => {
+                    if (category === 'Все товары') {
+                        card.style.display = 'block';
+                    } else {
+                        // Здесь можно добавить логику фильтрации по категориям
+                        // Например, если у карточки есть data-category атрибут
+                        card.style.display = 'block';
+                    }
+                });
+            });
+        });
+
+        // Поиск товаров
+        const searchBox = document.querySelector('.search-box');
+        
+        searchBox.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            
+            productCards.forEach(card => {
+                const title = card.querySelector('.product-title').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Корзина
+        let cartItems = 3;
+        const cartCount = document.querySelector('.cart-count');
+        
+        function addToCart(productName, price) {
+            cartItems++;
+            cartCount.textContent = cartItems;
+            
+            // Анимация добавления
+            const button = event.target.closest('.add-to-cart');
+            button.innerHTML = '<i class="fas fa-check"></i> Добавлено';
+            button.style.background = '#28a745';
+            
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-shopping-cart"></i> В корзину';
+                button.style.background = '';
+            }, 1500);
+            
+            console.log(`Товар добавлен: ${productName} - $${price}`);
+            
+            // Здесь можно добавить сохранение в localStorage
+            // или отправить на сервер
+        }
+
+        // Lazy loading изображений
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.product-image').forEach(img => {
+                if (!img.src) {
+                    img.dataset.src = img.getAttribute('src');
+                    img.removeAttribute('src');
+                    imageObserver.observe(img);
+                }
+            });
+        }
+
+        // Адаптивное изменение количества колонок
+        function updateGridColumns() {
+            const width = window.innerWidth;
+            const grid = document.getElementById('productsGrid');
+            
+            if (width <= 480) {
+                grid.style.gridTemplateColumns = '1fr';
+            } else if (width <= 768) {
+                grid.style.gridTemplateColumns = 'repeat(2, 1fr)';
+            } else if (width <= 1024) {
+                grid.style.gridTemplateColumns = 'repeat(3, 1fr)';
+            } else {
+                grid.style.gridTemplateColumns = 'repeat(4, 1fr)';
+            }
+        }
+
+        window.addEventListener('resize', updateGridColumns);
+        window.addEventListener('load', updateGridColumns);
+    </script>
+</body>
+</html>

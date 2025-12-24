@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nike Running - Негізгі бет</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fff;
+    color: #111;
+}
+
+/* Hero бөлімі */
+.hero {
+    height: 200px;
+    background: url("Снимок\ экрана\ 2025-12-22\ 092311.png") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    color: #fff;
+    font-size: 36px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+/* Негізгі контейнер */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 30px;
+}
+
+/* Жоғарғы панель */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.top-bar h2 {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+#cartBtn {
+    background: #000;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Өнімдер торы */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* Өнім карточкасы */
+.card {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 15px;
+    background: white;
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background: #f5f5f5;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.tag {
+    color: #d30005;
+    font-size: 11px;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+.colors {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.color {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.color.active {
+    border-color: #000;
+}
+
+.card strong {
+    display: block;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.card button {
+    width: 100%;
+    padding: 10px;
+    background: #000;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.card button:hover {
+    background: #333;
+}
+
+/* Себет */
+.cart {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 300px;
+    height: 100%;
+    background: white;
+    border-left: 1px solid #ddd;
+    padding: 20px;
+    transition: 0.3s;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.cart.open {
+    right: 0;
+}
+
+.cart h3 {
+    margin-bottom: 15px;
+    font-size: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart ul {
+    list-style: none;
+    margin: 15px 0;
+}
+
+.cart li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart li span {
+    cursor: pointer;
+    color: #d30005;
+}
+
+.cart > strong {
+    display: block;
+    font-size: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    margin-top: 15px;
+}
+
+/* Адаптация */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px 20px;
+    }
+    
+    .grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    
+    .hero {
+        height: 180px;
+    }
+    
+    .hero h1 {
+        font-size: 28px;
+    }
+    
+    .top-bar h2 {
+        font-size: 20px;
+    }
+    
+    .card img {
+        height: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .hero {
+        height: 150px;
+    }
+    
+    .hero h1 {
+        font-size: 24px;
+    }
+    
+    .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .cart {
+        width: 100%;
+        right: -100%;
+    }
+    
+    .card {
+        padding: 12px;
+    }
+    
+    .card img {
+        height: 160px;
+    }
+}
+</style>
+</head>
+
+<body>
+<section class="hero">
+    <h1></h1>
+</section>
+
+<main class="container">
+    <div class="top-bar">
+        <h2>Жүгіру аяқ киімдері</h2>
+        <div>
+            <button id="cartBtn">🛒 <span id="cartCount">0</span></button>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <img id="img1" src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/692cc079-128e-4d48-b071-3c07835df1a0/NIKE+VOMERO+PLUS.png" alt="Nike Vomero Plus">
+            <span class="tag">Ең көп сатылатын</span>
+            <h3>Vomero Plus</h3>
+            <div class="colors">
+                <span class="color active" style="background:black" onclick="changeImg('img1','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/85de931f-e2cd-4b0b-83c8-9d2467c9fe7e/NIKE+VOMERO+PLUS.png',this)"></span>
+                <span class="color" style="background:green" onclick="changeImg('img1','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/35d1ac42-e874-4931-b3ea-3de8b1d02037/NIKE+VOMERO+PLUS.png',this)"></span>
+                <span class="color" style="background:blue" onclick="changeImg('img1','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/18471e76-40a7-4f03-9701-47e641fe99b0/NIKE+VOMERO+PLUS.png',this)"></span>
+            </div>
+            <strong>$180</strong>
+            <button onclick="addToCart('Vomero Plus',180)">Себетке қосу</button>
+        </div>
+
+        <div class="card">
+            <img id="img2" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/281e3681-23a6-4637-8cde-547766d3d3a5/NIKE+VOMERO+18.png" alt="Nike Vomero 18">
+            <h3>Vomero 18</h3>
+            <div class="colors">
+                <span class="color active" style="background:black" onclick="changeImg('img2','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/bcc74905-983b-4bf5-8417-6c187b8758c8/NIKE+VOMERO+18.png',this)"></span>
+                <span class="color" style="background:green" onclick="changeImg('img2','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/30bb5825-8448-44e2-ac4c-fc06bf31f885/NIKE+VOMERO+18.png',this)"></span>
+                <span class="color" style="background:blue" onclick="changeImg('img2','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/7b51cbc9-1f77-4cb8-b779-aff960c3b42d/NIKE+VOMERO+18.png',this)"></span>
+            </div>
+            <strong>$155</strong>
+            <button onclick="addToCart('Vomero 18',155)">Себетке қосу</button>
+        </div>
+
+        <div class="card">
+            <img id="img3" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/34c4b85a-ae5b-42b4-9201-57623bfeb685/W+AIR+ZOOM+PEGASUS+41.png" alt="Nike Pegasus">
+            <h3>Pegasus</h3>
+            <div class="colors">
+                <span class="color active" style="background:black" onclick="changeImg('img3','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/4c211688-6234-426c-b847-e1b6e7d14b06/W+AIR+ZOOM+PEGASUS+41.png',this)"></span>
+                <span class="color" style="background:green" onclick="changeImg('img3','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/68e34988-93aa-4f41-9254-29c6a477a2e5/W+AIR+ZOOM+PEGASUS+41.png',this)"></span>
+                <span class="color" style="background:blue" onclick="changeImg('img3','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/24230284-42bc-4c8a-9f3c-6a7d5e9aab4a/W+AIR+ZOOM+PEGASUS+41.png',this)"></span>
+            </div>
+            <strong>$140</strong>
+            <button onclick="addToCart('Pegasus',140)">Себетке қосу</button>
+        </div>
+
+        <div class="card">
+            <img id="img4" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/d518261d-3bf6-4daa-80e3-ba964ba26d35/M+NK+TF+RPL+WINTRZD+STRIDE+HZ.png" alt="Nike Invincible">
+            <h3>Invincible</h3>
+            <div class="colors">
+                <span class="color active" style="background:black" onclick="changeImg('img4','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/7b06a108-9092-4ede-8245-af61afb05339/M+NK+TF+RPL+WINTRZD+STRIDE+HZ.png',this)"></span>
+                <span class="color" style="background:green" onclick="changeImg('img4','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/d518261d-3bf6-4daa-80e3-ba964ba26d35/M+NK+TF+RPL+WINTRZD+STRIDE+HZ.png',this)"></span>
+                <span class="color" style="background:blue" onclick="changeImg('img4','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/2303facc-ae29-4ab1-a00a-72e8c7ecc990/M+NK+TF+RPL+WINTRZD+STRIDE+HZ.png',this)"></span>
+            </div>
+            <strong>$190</strong>
+            <button onclick="addToCart('Invincible',190)">Себетке қосу</button>
+        </div>
+
+        <div class="card">
+            <img id="img5" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/18aaef35-370f-4cbc-8a51-856f2f0b89e0/NIKE+STRUCTURE+26.png" alt="Nike Structure">
+            <h3>Structure</h3>
+            <div class="colors">
+                <span class="color active" style="background:black" onclick="changeImg('img5','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/70195dd3-d464-4a2b-9d61-fabe0cfdd1df/NIKE+STRUCTURE+26.png',this)"></span>
+                <span class="color" style="background:green" onclick="changeImg('img5','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/e88ef520-96b6-4af4-ae55-ce9c2a74f4a2/NIKE+STRUCTURE+26.png',this)"></span>
+                <span class="color" style="background:blue" onclick="changeImg('img5','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/e525f0cd-a45b-44b6-a108-f7a30e685be8/NIKE+STRUCTURE+26+RUN.png',this)"></span>
+            </div>
+            <strong>$150</strong>
+            <button onclick="addToCart('Structure',150)">Себетке қосу</button>
+        </div>
+
+        <div class="card">
+            <img id="img6" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/355a737b-db2d-4f8e-b6a7-8aae2b4d6be6/NIKE+AIR+WINFLO+11.png" alt="Nike React">
+            <h3>React</h3>
+            <div class="colors">
+                <span class="color active" style="background:black" onclick="changeImg('img6','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/4e38203f-af3f-4341-8d55-1b1bbc02da1c/NIKE+AIR+WINFLO+11.png',this)"></span>
+                <span class="color" style="background:green" onclick="changeImg('img6','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/6ef332be-c605-47a6-9844-8bd169df4c87/NIKE+AIR+WINFLO+11.png',this)"></span>
+                <span class="color" style="background:blue" onclick="changeImg('img6','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/8d375e26-33c8-4346-b279-8fb0989f1c0f/NIKE+AIR+WINFLO+11.png',this)"></span>
+            </div>
+            <strong>$130</strong>
+            <button onclick="addToCart('React',130)">Себетке қосу</button>
+        </div>
+    </div>
+</main>
+
+<div class="cart" id="cart">
+    <h3>Себет</h3>
+    <ul id="cartItems"></ul>
+    <strong>Барлығы: $<span id="total">0</span></strong>
+</div>
+
+<script>
+// Қарапайым себет жүйесі
+let cart = []
+let total = 0
+
+const cartBtn = document.getElementById("cartBtn")
+const cartBox = document.getElementById("cart")
+const cartItems = document.getElementById("cartItems")
+const totalEl = document.getElementById("total")
+const cartCount = document.getElementById("cartCount")
+
+// Себетті ашу/жабу
+cartBtn.onclick = () => cartBox.classList.toggle("open")
+
+// Себетке өнім қосу
+function addToCart(name, price) {
+    cart.push({name, price})
+    total += price
+    updateCart()
+    
+    // Өнім қосылды деп хабарлау
+    alert(name + ' себетке қосылды!')
+}
+
+// Себеттен өнімді жою
+function removeItem(index) {
+    total -= cart[index].price
+    cart.splice(index, 1)
+    updateCart()
+}
+
+// Себетті жаңарту
+function updateCart() {
+    cartItems.innerHTML = ""
+    cart.forEach((item, i) => {
+        cartItems.innerHTML += `
+            <li>
+                ${item.name} - $${item.price}
+                <span onclick="removeItem(${i})">×</span>
+            </li>
+        `
+    })
+    totalEl.innerText = total
+    cartCount.innerText = cart.length
+    
+    // Себетті localStorage-та сақтау
+    localStorage.setItem('nikeCart', JSON.stringify(cart))
+    localStorage.setItem('nikeTotal', total)
+}
+
+// Суретті өзгерту
+function changeImg(id, src, el) {
+    document.getElementById(id).src = src
+    el.parentElement.querySelectorAll(".color").forEach(c => c.classList.remove("active"))
+    el.classList.add("active")
+}
+
+// Себетті localStorage-тан жүктеу
+window.onload = () => {
+    const savedCart = localStorage.getItem('nikeCart')
+    const savedTotal = localStorage.getItem('nikeTotal')
+    
+    if (savedCart) {
+        cart = JSON.parse(savedCart)
+        total = Number(savedTotal) || 0
+        updateCart()
+    }
+}
+
+// ESC пернесімен себетті жабу
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && cartBox.classList.contains('open')) {
+        cartBox.classList.remove('open')
+    }
+})
+</script>
+
+</body>
+</html>

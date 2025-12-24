@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nike Running</title>
+<style>
+* {
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.hero {
+    height: 320px;
+    background: url("Снимок\ экрана\ 2025-12-17\ 114958.png") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 50px;
+    position: relative;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+   
+}
+
+.hero h1 {
+    color: #000000;
+    font-size: 48px;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+}
+
+.container {
+    padding: 40px 60px;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+}
+
+#cartBtn {
+    background: black;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.card {
+    text-align: center;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: white;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    background: #f5f5f5;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.tag {
+    color: #d30005;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.colors {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.color {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.2s;
+}
+
+.color:hover {
+    transform: scale(1.1);
+}
+
+.color.active {
+    border-color: black;
+    transform: scale(1.1);
+}
+
+.card h3 {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+.card strong {
+    display: block;
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.card button {
+    width: 100%;
+    padding: 12px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.card button:hover {
+    background: #333;
+}
+
+.cart {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 100%;
+    max-width: 300px;
+    height: 100vh;
+    background: white;
+    border-left: 1px solid #ddd;
+    padding: 20px;
+    transition: 0.3s;
+    z-index: 1000;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+}
+
+.cart.open {
+    right: 0;
+}
+
+.cart h3 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    border-bottom: 2px solid #000;
+    padding-bottom: 10px;
+}
+
+.cart ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.cart li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.cart li span {
+    cursor: pointer;
+    color: #d30005;
+    padding: 5px;
+    border-radius: 3px;
+    transition: background 0.2s;
+}
+
+.cart li span:hover {
+    background: #f5f5f5;
+}
+
+.cart > strong {
+    display: block;
+    font-size: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #000;
+    margin-top: 20px;
+}
+
+/* Адаптация для планшетов */
+@media (max-width: 1024px) {
+    .container {
+        padding: 30px 40px;
+    }
+    
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+    
+    .hero {
+        height: 280px;
+        padding: 40px;
+    }
+    
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+
+/* Адаптация для мобильных устройств */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+    
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .hero {
+        height: 200px;
+        padding: 20px;
+        text-align: center;
+        justify-content: center;
+    }
+    
+    .hero h1 {
+        font-size: 32px;
+    }
+    
+    .top-bar {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .top-bar h2 {
+        font-size: 20px;
+    }
+    
+    .card img {
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        height: 180px;
+    }
+    
+    .hero h1 {
+        font-size: 28px;
+    }
+    
+    .cart {
+        max-width: 100%;
+        width: 100%;
+        right: -100%;
+    }
+    
+    .card {
+        padding: 15px;
+    }
+    
+    .card img {
+        height: 180px;
+    }
+}
+
+/* Оптимизация изображений */
+.card img {
+    loading: lazy;
+}
+
+/* Улучшение доступности */
+button:focus,
+.color:focus {
+    outline: 2px solid #d30005;
+    outline-offset: 2px;
+}
+
+/* Анимация добавления в корзину */
+@keyframes addToCart {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.card button:active {
+    animation: addToCart 0.3s;
+}
+</style>
+</head>
+
+<body>
+<section class="hero">
+    
+</section>
+
+<section class="container">
+    <div class="top-bar">
+       
+        <div class="controls">
+            <button id="cartBtn">🛒 <span id="cartCount">0</span></button>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <img id="img1" src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/692cc079-128e-4d48-b071-3c07835df1a0/NIKE+VOMERO+PLUS.png" alt="Nike Vomero Plus">
+            <span class="tag">Lo más vendido</span>
+            <h3>Vomero Plus</h3>
+            <div class="colors">
+                <span class="color active" style="background:black" onclick="changeImg('img1','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/85de931f-e2cd-4b0b-83c8-9d2467c9fe7e/NIKE+VOMERO+PLUS.png',this)"></span>
+                <span class="color" style="background:green" onclick="changeImg('img1','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/35d1ac42-e874-4931-b3ea-3de8b1d02037/NIKE+VOMERO+PLUS.png',this)"></span>
+                <span class="color" style="background:blue" onclick="changeImg('img1','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/18471e76-40a7-4f03-9701-47e641fe99b0/NIKE+VOMERO+PLUS.png',this)"></span>
+            </div>
+            <strong>$180</strong>
+            <button onclick="addToCart('Vomero Plus',180)">Agregar</button>
+        </div>
+
+        <div class="card">
+            <img id="img2" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/281e3681-23a6-4637-8cde-547766d3d3a5/NIKE+VOMERO+18.png" alt="Nike Vomero 18">
+            <h3>Vomero 18</h3>
+            <div class="colors">
+                <span class="color active" style="background:black" onclick="changeImg('img2','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/bcc74905-983b-4bf5-8417-6c187b8758c8/NIKE+VOMERO+18.png',this)"></span>
+                <span class="color" style="background:green" onclick="changeImg('img2','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/30bb5825-8448-44e2-ac4c-fc06bf31f885/NIKE+VOMERO+18.png',this)"></span>
+                <span class="color" style="background:blue" onclick="changeImg('img2','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/7b51cbc9-1f77-4cb8-b779-aff960c3b42d/NIKE+VOMERO+18.png',this)"></span>
+            </div>
+            <strong>$155</strong>
+            <button onclick="addToCart('Vomero 18',155)">Agregar</button>
+        </div>
+
+        <div class="card">
+            <img id="img3" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/34c4b85a-ae5b-42b4-9201-57623bfeb685/W+AIR+ZOOM+PEGASUS+41.png" alt="Nike Pegasus">
+            <h3>Pegasus</h3>
+            <div class="colors">
+                <span class="color active" style="background:black" onclick="changeImg('img3','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/4c211688-6234-426c-b847-e1b6e7d14b06/W+AIR+ZOOM+PEGASUS+41.png',this)"></span>
+                <span class="color" style="background:green" onclick="changeImg('img3','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/68e34988-93aa-4f41-9254-29c6a477a2e5/W+AIR+ZOOM+PEGASUS+41.png',this)"></span>
+                <span class="color" style="background:blue" onclick="changeImg('img3','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/24230284-42bc-4c8a-9f3c-6a7d5e9aab4a/W+AIR+ZOOM+PEGASUS+41.png',this)"></span>
+            </div>
+            <strong>$140</strong>
+            <button onclick="addToCart('Pegasus',140)">Agregar</button>
+        </div>
+
+        <div class="card">
+            <img id="img4" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/d518261d-3bf6-4daa-80e3-ba964ba26d35/M+NK+TF+RPL+WINTRZD+STRIDE+HZ.png" alt="Nike Invincible">
+            <h3>Invincible</h3>
+            <div class="colors">
+                <span class="color active" style="background:black" onclick="changeImg('img4','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/7b06a108-9092-4ede-8245-af61afb05339/M+NK+TF+RPL+WINTRZD+STRIDE+HZ.png',this)"></span>
+                <span class="color" style="background:green" onclick="changeImg('img4','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/d518261d-3bf6-4daa-80e3-ba964ba26d35/M+NK+TF+RPL+WINTRZD+STRIDE+HZ.png',this)"></span>
+                <span class="color" style="background:blue" onclick="changeImg('img4','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/2303facc-ae29-4ab1-a00a-72e8c7ecc990/M+NK+TF+RPL+WINTRZD+STRIDE+HZ.png',this)"></span>
+            </div>
+            <strong>$190</strong>
+            <button onclick="addToCart('Invincible',190)">Agregar</button>
+        </div>
+
+        <div class="card">
+            <img id="img5" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/18aaef35-370f-4cbc-8a51-856f2f0b89e0/NIKE+STRUCTURE+26.png" alt="Nike Structure">
+            <h3>Structure</h3>
+            <div class="colors">
+                <span class="color active" style="background:black" onclick="changeImg('img5','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/70195dd3-d464-4a2b-9d61-fabe0cfdd1df/NIKE+STRUCTURE+26.png',this)"></span>
+                <span class="color" style="background:green" onclick="changeImg('img5','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/e88ef520-96b6-4af4-ae55-ce9c2a74f4a2/NIKE+STRUCTURE+26.png',this)"></span>
+                <span class="color" style="background:blue" onclick="changeImg('img5','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/e525f0cd-a45b-44b6-a108-f7a30e685be8/NIKE+STRUCTURE+26+RUN.png',this)"></span>
+            </div>
+            <strong>$150</strong>
+            <button onclick="addToCart('Structure',150)">Agregar</button>
+        </div>
+
+        <div class="card">
+            <img id="img6" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/355a737b-db2d-4f8e-b6a7-8aae2b4d6be6/NIKE+AIR+WINFLO+11.png" alt="Nike React">
+            <h3>React</h3>
+            <div class="colors">
+                <span class="color active" style="background:black" onclick="changeImg('img6','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/4e38203f-af3f-4341-8d55-1b1bbc02da1c/NIKE+AIR+WINFLO+11.png',this)"></span>
+                <span class="color" style="background:green" onclick="changeImg('img6','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/6ef332be-c605-47a6-9844-8bd169df4c87/NIKE+AIR+WINFLO+11.png',this)"></span>
+                <span class="color" style="background:blue" onclick="changeImg('img6','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/8d375e26-33c8-4346-b279-8fb0989f1c0f/NIKE+AIR+WINFLO+11.png',this)"></span>
+            </div>
+            <strong>$130</strong>
+            <button onclick="addToCart('React',130)">Agregar</button>
+        </div>
+    </div>
+</section>
+
+<div class="cart" id="cart">
+    <h3>Carrito</h3>
+    <ul id="cartItems"></ul>
+    <strong>Total: $<span id="total">0</span></strong>
+</div>
+
+<script>
+let cart = []
+let total = 0
+
+const cartBtn = document.getElementById("cartBtn")
+const cartCount = document.getElementById("cartCount")
+const cartBox = document.getElementById("cart")
+const cartItems = document.getElementById("cartItems")
+const totalEl = document.getElementById("total")
+
+// Открытие/закрытие корзины
+cartBtn.onclick = () => cartBox.classList.toggle("open")
+
+// Закрытие корзины при клике вне ее
+document.addEventListener('click', (e) => {
+    if (!cartBox.contains(e.target) && !cartBtn.contains(e.target)) {
+        cartBox.classList.remove('open')
+    }
+})
+
+// Добавление товара в корзину
+function addToCart(name, price) {
+    cart.push({ name, price })
+    total += price
+    renderCart()
+    
+    // Анимация кнопки корзины
+    cartBtn.style.animation = 'none'
+    setTimeout(() => {
+        cartBtn.style.animation = 'addToCart 0.3s'
+    }, 10)
+}
+
+// Обновление отображения корзины
+function renderCart() {
+    cartItems.innerHTML = ""
+    cart.forEach((item, i) => {
+        const li = document.createElement("li")
+        li.innerHTML = `
+            <span>${item.name} - $${item.price}</span>
+            <span onclick="removeItem(${i})" aria-label="Eliminar">❌</span>
+        `
+        cartItems.appendChild(li)
+    })
+    totalEl.innerText = total
+    cartCount.innerText = cart.length
+}
+
+// Удаление товара из корзины
+function removeItem(i) {
+    total -= cart[i].price
+    cart.splice(i, 1)
+    renderCart()
+}
+
+// Смена изображения товара
+function changeImg(id, src, el) {
+    const img = document.getElementById(id)
+    img.src = src
+    
+    // Удаляем класс active у всех цветов в этой карточке
+    const parent = el.parentElement
+    parent.querySelectorAll(".color").forEach(c => c.classList.remove("active"))
+    
+    // Добавляем класс active к выбранному цвету
+    el.classList.add("active")
+}
+
+// Загрузка корзины из localStorage при загрузке страницы
+window.addEventListener('DOMContentLoaded', () => {
+    const savedCart = localStorage.getItem('nikeCart')
+    if (savedCart) {
+        cart = JSON.parse(savedCart)
+        total = cart.reduce((sum, item) => sum + item.price, 0)
+        renderCart()
+    }
+})
+
+// Сохранение корзины в localStorage при изменении
+const originalAddToCart = addToCart
+addToCart = function(...args) {
+    originalAddToCart(...args)
+    localStorage.setItem('nikeCart', JSON.stringify(cart))
+}
+
+const originalRemoveItem = removeItem
+removeItem = function(...args) {
+    originalRemoveItem(...args)
+    localStorage.setItem('nikeCart', JSON.stringify(cart))
+}
+</script>
+
+</body>
+</html>

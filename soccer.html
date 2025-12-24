@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Nike Soccer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fff;
+    color: #000;
+    padding-bottom: 20px;
+}
+
+/* Баннер */
+.banner {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Негізгі контейнер */
+.container {
+    padding: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.top-bar h2 {
+    font-size: 20px;
+}
+
+#cartBtn {
+    background: #000;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Өнімдер торы */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+/* Өнім карточкасы */
+.card {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 8px;
+}
+
+.tag {
+    color: #d30005;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.card h3 {
+    font-size: 14px;
+    margin: 8px 0;
+    min-height: 40px;
+}
+
+.colors {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.color {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.color.active {
+    border-color: #000;
+}
+
+.card strong {
+    display: block;
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.card button {
+    width: 100%;
+    padding: 8px;
+    background: #000;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* Себет */
+.cart {
+    position: fixed;
+    top: 0;
+    right: -280px;
+    width: 260px;
+    height: 100%;
+    background: white;
+    border-left: 1px solid #ddd;
+    padding: 15px;
+    transition: 0.3s;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.cart.open {
+    right: 0;
+}
+
+.cart h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.cart ul {
+    list-style: none;
+    margin: 10px 0;
+}
+
+.cart li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart li span {
+    color: #d30005;
+    cursor: pointer;
+}
+
+.cart > strong {
+    display: block;
+    font-size: 16px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+    margin-top: 10px;
+}
+
+/* =========== АДАПТАЦИЯ =========== */
+
+/* Планшеттер үшін (768px және одан кіші) */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .card {
+        padding: 10px;
+    }
+    
+    .card img {
+        height: 130px;
+    }
+    
+    .card h3 {
+        font-size: 13px;
+        min-height: 35px;
+    }
+    
+    .cart {
+        width: 100%;
+        right: -100%;
+    }
+}
+
+/* Телефондар үшін (480px және одан кіші) */
+@media (max-width: 480px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    
+    .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .top-bar h2 {
+        font-size: 18px;
+    }
+    
+    .card img {
+        height: 120px;
+    }
+    
+    .card h3 {
+        font-size: 12px;
+        min-height: 32px;
+    }
+    
+    .card button {
+        padding: 6px;
+        font-size: 12px;
+    }
+    
+    .colors {
+        gap: 4px;
+    }
+    
+    .color {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+/* Кішкентай телефондар үшін (360px және одан кіші) */
+@media (max-width: 360px) {
+    .container {
+        padding: 8px;
+    }
+    
+    .card {
+        padding: 8px;
+    }
+    
+    .card img {
+        height: 100px;
+    }
+    
+    .card h3 {
+        font-size: 11px;
+    }
+    
+    .card button {
+        font-size: 11px;
+        padding: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- Баннер -->
+<img class="banner" src="Снимок экрана 2025-12-22 103008.png" alt="Nike баннері">
+
+<!-- Негізгі бөлім -->
+<section class="container">
+    <div class="top-bar">
+        <h2>Футбол өнімдері</h2>
+        <button id="cartBtn">🛒 <span id="cartCount">0</span></button>
+    </div>
+
+    <div class="grid">
+        <!-- Өнім 1 -->
+        <div class="card">
+            <img id="img1" src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/88c36b8b-d410-4974-807b-86277e4181b4/ZM+VAPOR+16+ELITE+FG.png" alt="Nike Mercurial Vapor 16 Elite">
+            <span class="tag">Ең көп сатылатын</span>
+            <h3>Nike Mercurial Vapor 16 Elite</h3>
+            <div class="colors">
+                <span class="color active" style="background:black" onclick="changeImg('img1','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/4360ee05-0d4d-4cc7-acf3-9194c9745773/ZM+VAPOR+16+ELITE+FG.png',this)"></span>
+                <span class="color" style="background:rgb(226, 6, 255)" onclick="changeImg('img1','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/d14f8b26-dafa-4629-aff4-c6bb5139a7db/ZM+VAPOR+16+ELITE+FG.png',this)"></span>
+                <span class="color" style="background:blue" onclick="changeImg('img1','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/4d6636dc-a184-49f5-aa60-9bc7809bc3a1/ZM+VAPOR+16+ELITE+FG.png',this)"></span>
+            </div>
+            <strong>$180</strong>
+            <button onclick="addToCart('Nike Mercurial Vapor 16 Elite', 180)">Себетке қосу</button>
+        </div>
+
+        <!-- Өнім 2 -->
+        <div class="card">
+            <img id="img2" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/d08f2892-4fb1-4074-b230-9421b20dd175/ZM+SUPERFLY+10+ELITE+FG.png" alt="Nike Mercurial Superfly 10 Elite">
+            <h3>Nike Mercurial Superfly 10 Elite</h3>
+            <div class="colors">
+                <span class="color active" style="background:black" onclick="changeImg('img2','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/ccb1b0f0-15dd-41fa-abaf-a757855c6cf0/ZM+SUPERFLY+10+ELITE+FG.png',this)"></span>
+                <span class="color" style="background:rgb(166, 255, 0)" onclick="changeImg('img2','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/50bd8e4c-f430-4589-bf75-84b3a93a64f5/ZM+SUPERFLY+10+ELITE+FG.png',this)"></span>
+                <span class="color" style="background:blue" onclick="changeImg('img2','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/ca799009-f0ed-467f-8e11-0c9e271b920f/ZM+SUPERFLY+10+ELITE+FG.png',this)"></span>
+            </div>
+            <strong>$155</strong>
+            <button onclick="addToCart('Nike Mercurial Superfly 10 Elite', 155)">Себетке қосу</button>
+        </div>
+
+        <!-- Өнім 3 -->
+        <div class="card">
+            <img id="img3" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/deeb5c06-ea11-41e7-b3aa-c3bbd793a0a2/PHANTOM+6+LOW+ELITE+FG.png" alt="Nike Phantom 6 Low Elite">
+            <h3>Nike Phantom 6 Low Elite</h3>
+            <div class="colors">
+                <span class="color active" style="background:black" onclick="changeImg('img3','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/1baacbe6-05fc-48fb-9e24-b6c82e149388/PHANTOM+6+LOW+ELITE+FG.png',this)"></span>
+                <span class="color" style="background:rgb(208, 255, 0)" onclick="changeImg('img3','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/d8d3316a-112b-42d6-b273-a793de2b152b/PHANTOM+6+LOW+ELITE+FG.png',this)"></span>
+                <span class="color" style="background:rgb(255, 0, 0)" onclick="changeImg('img3','https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/a371f053-a83b-4d92-82cf-862d04a0bac4/PHANTOM+6+LOW+ELITE+FG.png',this)"></span>
+            </div>
+            <strong>$140</strong>
+            <button onclick="addToCart('Nike Phantom 6 Low Elite', 140)">Себетке қосу</button>
+        </div>
+
+        <!-- Өнім 4 -->
+        <div class="card">
+            <img id="img4" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/b3536a7e-0df0-471b-9def-e7effc0f8676/FCB+M+NK+DFADV+JSY+SS+MATCH+3R.png" alt="FC Barcelona 25/26">
+            <h3>FC Barcelona 25/26 Футболка</h3>
+            <strong>$120</strong>
+            <button onclick="addToCart('FC Barcelona 25/26 Футболка', 120)">Себетке қосу</button>
+        </div>
+
+        <!-- Өнім 5 -->
+        <div class="card">
+            <img id="img5" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/d4065864-1318-46e3-b217-fd2d9165fffb/PSG+MNK+DF+ACDPR+SSTOP+K+SE+PM.png" alt="Paris Saint Germain Academy">
+            <h3>Paris Saint Germain Academy Футболка</h3>
+            <strong>$110</strong>
+            <button onclick="addToCart('Paris Saint Germain Academy Футболка', 110)">Себетке қосу</button>
+        </div>
+
+        <!-- Өнім 6 -->
+        <div class="card">
+            <img id="img6" src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/274091a3-e04b-4181-a278-4e20a7a3ee21/INTER+M+NK+DF+JSY+SS+STAD+HM.png" alt="Inter Milan 25/26">
+            <h3>Inter Milan 25/26 Футболка</h3>
+            <strong>$130</strong>
+            <button onclick="addToCart('Inter Milan 25/26 Футболка', 130)">Себетке қосу</button>
+        </div>
+    </div>
+</section>
+
+<!-- Себет -->
+<div class="cart" id="cart">
+    <h3>Себет</h3>
+    <ul id="cartItems"></ul>
+    <strong>Барлығы: $<span id="total">0</span></strong>
+</div>
+
+<script>
+// Себет жүйесі
+let cart = [];
+let total = 0;
+
+const cartBtn = document.getElementById("cartBtn");
+const cartCount = document.getElementById("cartCount");
+const cartBox = document.getElementById("cart");
+const cartItems = document.getElementById("cartItems");
+const totalEl = document.getElementById("total");
+
+// Себетті ашу/жабу
+cartBtn.onclick = () => cartBox.classList.toggle("open");
+
+// ESC пернесімен себетті жабу
+document.onkeydown = (e) => {
+    if (e.key === "Escape" && cartBox.classList.contains("open")) {
+        cartBox.classList.remove("open");
+    }
+};
+
+// Себетке өнім қосу
+function addToCart(name, price) {
+    cart.push({name, price});
+    total += price;
+    updateCart();
+}
+
+// Себеттен өнімді жою
+function removeItem(index) {
+    total -= cart[index].price;
+    cart.splice(index, 1);
+    updateCart();
+}
+
+// Себетті жаңарту
+function updateCart() {
+    cartItems.innerHTML = "";
+    cart.forEach((item, i) => {
+        cartItems.innerHTML += `
+            <li>
+                ${item.name} - $${item.price}
+                <span onclick="removeItem(${i})">×</span>
+            </li>
+        `;
+    });
+    
+    totalEl.textContent = total;
+    cartCount.textContent = cart.length;
+    
+    // localStorage-та сақтау
+    localStorage.setItem("cart", JSON.stringify(cart));
+    localStorage.setItem("total", total);
+}
+
+// Суретті өзгерту
+function changeImg(id, src, el) {
+    const img = document.getElementById(id);
+    img.src = src;
+    el.parentElement.querySelectorAll(".color").forEach(c => c.classList.remove("active"));
+    el.classList.add("active");
+}
+
+// Бет жүктелгенде себетті жүктеу
+window.onload = () => {
+    const savedCart = localStorage.getItem("cart");
+    const savedTotal = localStorage.getItem("total");
+    
+    if (savedCart) {
+        cart = JSON.parse(savedCart);
+        total = Number(savedTotal) || 0;
+        updateCart();
+    }
+};
+</script>
+
+</body>
+</html>
